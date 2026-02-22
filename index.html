@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Плечо помощи</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="css/site.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/leaflet-control-geocoder/dist/Control.Geocoder.css" rel="stylesheet"/>
+</head>
+
+<body>
+
+<header class="pp-header">
+  <div class="container-fluid px-3 px-lg-4">
+    <div class="d-flex align-items-center justify-content-between py-3 gap-3">
+      <button type="button" class="btn pp-burger" aria-label="Меню" aria-controls="ppMenu"
+              data-bs-toggle="offcanvas" data-bs-target="#ppMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a class="pp-logo text-decoration-none" href="index.html" aria-label="Главная">
+        <span class="pp-logo-mark">PH</span>
+        <span class="pp-logo-text d-none d-sm-inline">лого</span>
+      </a>
+
+      <nav class="d-none d-md-flex align-items-center gap-3 pp-topnav">
+        <a class="pp-navlink" href="#map">карта</a>
+        <a class="pp-navlink" href="#list">список</a>
+        <a class="pp-navlink" href="#volunteers">для волонтёров</a>
+        <a class="pp-navlink" href="#contacts">контакты</a>
+      </nav>
+
+      <div class="d-flex align-items-center gap-2">
+        <a class="pp-login" href="login.html">Вход</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div aria-labelledby="ppMenuLabel" class="offcanvas offcanvas-start pp-offcanvas" id="ppMenu" tabindex="-1">
+<div class="offcanvas-header">
+<h5 class="offcanvas-title" id="ppMenuLabel">Меню</h5>
+<button aria-label="Закрыть" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" type="button"></button>
+</div>
+<div class="offcanvas-body">
+<div class="list-group list-group-flush">
+<a class="list-group-item list-group-item-action pp-menuitem" href="index.html">Главная</a>
+<a class="list-group-item list-group-item-action pp-menuitem" href="stories.html">Истории</a>
+<a class="list-group-item list-group-item-action pp-menuitem" href="articles.html">Статьи</a>
+<a class="list-group-item list-group-item-action pp-menuitem" href="about.html">О нас</a>
+</div>
+<div class="mt-4 small text-white-50">
+      Мониторинг волонтёрских организаций по России.
+    </div>
+</div>
+</div>
+
+<main>
+  <section class="pp-hero">
+    <div class="container-fluid px-3 px-lg-4">
+      <div class="row align-items-center g-4 py-5">
+        <div class="col-lg-12 text-center">
+          <h1 class="pp-title">Плечо помощи</h1>
+          <p class="pp-subtitle">Сайт‑мониторинг волонтёрских организаций, которые помогают по всей России. (текст заменишь)</p>
+        </div>
+      </div>
+
+      <div class="pp-hero-sliderwrap">
+        <div class="pp-slider pp-slider-hero" id="ppSlider" aria-label="Карусель статей">
+          <a class="pp-slide" href="article-1.html">
+<div class="pp-slide-img"><img alt="Статья 1" src="img/articles/a1.svg"/></div>
+<div class="pp-slide-title">Статья 1</div>
+<div class="pp-slide-sub">Открыть материал →</div>
+</a>
+      <a class="pp-slide" href="article-2.html">
+<div class="pp-slide-img"><img alt="Статья 2" src="img/articles/a2.svg"/></div>
+<div class="pp-slide-title">Статья 2</div>
+<div class="pp-slide-sub">Открыть материал →</div>
+</a>
+      <a class="pp-slide" href="article-3.html">
+<div class="pp-slide-img"><img alt="Статья 3" src="img/articles/a3.svg"/></div>
+<div class="pp-slide-title">Статья 3</div>
+<div class="pp-slide-sub">Открыть материал →</div>
+</a>
+      <a class="pp-slide" href="article-4.html">
+<div class="pp-slide-img"><img alt="Статья 4" src="img/articles/a4.svg"/></div>
+<div class="pp-slide-title">Статья 4</div>
+<div class="pp-slide-sub">Открыть материал →</div>
+</a>
+      <a class="pp-slide" href="article-5.html">
+<div class="pp-slide-img"><img alt="Статья 5" src="img/articles/a5.svg"/></div>
+<div class="pp-slide-title">Статья 5</div>
+<div class="pp-slide-sub">Открыть материал →</div>
+</a>
+      <a class="pp-slide" href="article-6.html">
+<div class="pp-slide-img"><img alt="Статья 6" src="img/articles/a6.svg"/></div>
+<div class="pp-slide-title">Статья 6</div>
+<div class="pp-slide-sub">Открыть материал →</div>
+</a>
+      <a class="pp-slide" href="article-7.html">
+<div class="pp-slide-img"><img alt="Статья 7" src="img/articles/a7.svg"/></div>
+<div class="pp-slide-title">Статья 7</div>
+<div class="pp-slide-sub">Открыть материал →</div>
+</a>
+      <a class="pp-slide" href="article-8.html">
+<div class="pp-slide-img"><img alt="Статья 8" src="img/articles/a8.svg"/></div>
+<div class="pp-slide-title">Статья 8</div>
+<div class="pp-slide-sub">Открыть материал →</div>
+</a>
+      <a class="pp-slide" href="article-9.html">
+<div class="pp-slide-img"><img alt="Статья 9" src="img/articles/a9.svg"/></div>
+<div class="pp-slide-title">Статья 9</div>
+<div class="pp-slide-sub">Открыть материал →</div>
+</a>
+      <a class="pp-slide" href="article-10.html">
+<div class="pp-slide-img"><img alt="Статья 10" src="img/articles/a10.svg"/></div>
+<div class="pp-slide-title">Статья 10</div>
+<div class="pp-slide-sub">Открыть материал →</div>
+</a>
+      <a class="pp-slide" href="article-11.html">
+<div class="pp-slide-img"><img alt="Статья 11" src="img/articles/a11.svg"/></div>
+<div class="pp-slide-title">Статья 11</div>
+<div class="pp-slide-sub">Открыть материал →</div>
+</a>
+        </div>
+
+        <div class="pp-hero-link">
+          <a class="pp-hero-cta" href="articles.html" aria-label="Посмотреть статьи">
+            ▶ Посмотрите статью
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-section pp-map-section" id="map">
+    <div class="container-fluid px-3 px-lg-4">
+      <div class="pp-mapgrid">
+        <div class="pp-listcol" id="list">
+          <div class="pp-listhead">
+            <h2 class="pp-h2 mb-0">Организации</h2>
+            <div class="text-muted small">Найдено: <span id="orgCount">0</span></div>
+          </div>
+
+          <div class="pp-filters">
+            <input class="form-control" id="filterQ" placeholder="Поиск по названию/описанию/городу..." />
+            <label class="pp-favonly">
+              <input class="form-check-input me-2" id="filterFav" type="checkbox" />
+              Только избранное
+            </label>
+            <button class="btn btn-primary" id="btnApply">Найти</button>
+          </div>
+
+          <div class="pp-orglist" id="orgList" aria-label="Список организаций"></div>
+        </div>
+
+        <div class="pp-mapcol">
+          <div class="pp-map" id="mapBox" aria-label="Карта организаций"></div>
+          <div class="pp-map-fallback d-none" id="mapFallback">
+            <iframe id="osmFrame" title="Карта (OpenStreetMap)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="pp-map-fallback-note">Если карта не загрузилась, проверь интернет/блокировщики. Это демо-режим.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-section" id="volunteers">
+    <div class="container-fluid px-3 px-lg-4">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-6">
+          <div class="pp-volpanel">
+            <h2 class="pp-h2 mb-2">Для волонтёров</h2>
+            <div class="text-muted">Если в нашем мониторинге нет вашей организации — отправьте заявку.</div>
+            <a class="btn btn-primary btn-lg mt-4" href="volunteer.html">Подать заявку</a>
+            <div class="small text-muted mt-3">Заявка уйдёт на почту администратору.</div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="pp-volphoto">
+            <div class="text-muted">фото (потом заменишь на реальные)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pp-section" id="contacts">
+<div class="container-fluid px-3 px-lg-4">
+<div class="card border-0 shadow-sm">
+<div class="card-body p-4">
+<h2 class="pp-h2 mb-2">Контакты</h2>
+<div class="text-muted">Почта/телефон/соцсети — заглушки. Поменяешь под себя.</div>
+<div class="mt-3">
+<div class="small"><b>Email:</b> example@example.com</div>
+<div class="small"><b>Тел:</b> +7 (900) 000‑00‑00</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="pp-footer">
+<div class="container-fluid px-3 px-lg-4">
+<div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 py-4">
+<div class="small text-white-50">
+<a class="link-light text-decoration-none" href="privacy.html">Политика конфиденциальности</a>
+<span class="ms-2">© 2026</span>
+</div>
+<button class="btn btn-sm btn-outline-light" id="ppToTop" type="button">Наверх ↑</button>
+<div class="d-flex align-items-center gap-3">
+<a aria-label="VK" class="pp-social" href="#" title="VK"><span class="pp-ic">VK</span></a>
+<a aria-label="Одноклассники" class="pp-social" href="#" title="OK"><span class="pp-ic">OK</span></a>
+<a aria-label="Mail.ru" class="pp-social" href="#" title="Mail"><span class="pp-ic">@</span></a>
+</div>
+</div>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/site.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+        onerror="var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';document.head.appendChild(s);"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet-control-geocoder/dist/Control.Geocoder.js"
+        onerror="var s=document.createElement('script');s.src='https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js';document.head.appendChild(s);"></script>
+
+<script src="js/slider.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
